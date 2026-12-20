@@ -1,0 +1,21 @@
+#![dialect(Rust)]
+// Independent educational model. Inputs come from the documented slider ranges.
+
+fn sample(quarter: usize, growth: i32, margin: usize, series: usize) -> f64 {
+    let mut sales = 100.0;
+    for _ in 0..quarter {
+        sales *= 1.0 + growth as f64 / 100.0;
+    }
+    let gross = sales * margin as f64 / 100.0;
+    if series == 0 {
+        gross
+    } else {
+        gross - 34.0 - quarter as f64
+    }
+}
+#[cfg(test)]
+#[test]
+fn example() {
+    assert_eq!(sample(2, 0, 36, 1), 0.0);
+    assert_eq!(sample(0, 5, 36, 0), 36.0);
+}
